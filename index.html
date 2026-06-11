@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rose &amp; Ritual | Nutritious &amp; Tasty Rose Milk</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary':                 '#D88B8B',
+            'on-primary':              '#FFFFFF',
+            'secondary':               '#FDF2F2',
+            'surface':                 '#FFFFFF',
+            'on-surface':              '#2D2D2D',
+            'on-surface-variant':      '#595959',
+            'background':              '#FFFFFF',
+            'surface-container-low':   '#FFF8F8',
+            'surface-container-high':  '#FEECEC',
+            'outline':                 '#E5DADA',
+            'primary-container':       '#FDF2F2',
+            'on-primary-container':    '#D88B8B',
+          },
+          fontFamily: {
+            'body-lg':     ['Inter', 'sans-serif'],
+            'headline-lg': ['Space Grotesk', 'sans-serif'],
+            'display-lg':  ['Playfair Display', 'serif'],
+            'headline-md': ['Space Grotesk', 'sans-serif'],
+            'label-md':    ['Space Grotesk', 'sans-serif'],
+          },
+          fontSize: {
+            'body-lg':     ['16px', { lineHeight: '24px',  fontWeight: '400' }],
+            'headline-lg': ['32px', { lineHeight: '40px',  fontWeight: '700' }],
+            'display-lg':  ['80px', { lineHeight: '1.1',   letterSpacing: '-0.02em', fontWeight: '700' }],
+            'headline-md': ['24px', { lineHeight: '32px',  fontWeight: '600' }],
+            'label-md':    ['14px', { lineHeight: '20px',  letterSpacing: '0.02em',  fontWeight: '500' }],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Site stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- GSAP 3 + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <!-- Animation controller (runs on window load) -->
+  <script src="main.js"></script>
+</head>
+
+<body class="bg-background text-on-surface font-body-lg selection:bg-primary/20 selection:text-primary">
+
+  <!-- ══════════════════════════════════════════════════════════
+       SECTION 1 — Scroll-controlled frame animation
+       Pinned by GSAP until all 40 frames are played.
+       Scroll distance = 40 × 60 = 2 400 px (generous).
+       ══════════════════════════════════════════════════════════ -->
+  <section id="anim-section" class="relative">
+    
+    <!-- Top Navigation Bar -->
+    <header class="fixed top-0 left-0 w-full z-50 flex flex-col md:flex-row items-center justify-between px-6 lg:px-40 py-3 bg-transparent gap-4 backdrop-blur-sm transition-all duration-300">
+        <div class="flex items-center gap-3">
+          <svg class="size-10 text-[#BE185D]" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4H17.3334V17.3334H30.6666V30.6666H44V44H4V4Z" fill="currentColor"/>
+          </svg>
+          <span class="text-3xl font-bold text-[#BE185D]" style='font-family:"Space Grotesk",sans-serif;'>Rose &amp; Ritual</span>
+        </div>
+        <div class="hidden md:flex items-center gap-10">
+          <nav class="flex items-center gap-10">
+            <a href="#" class="text-lg uppercase tracking-widest font-bold text-[#BE185D] hover:text-white transition-colors">Home</a>
+            <a href="#gallery" class="text-lg uppercase tracking-widest font-bold text-[#BE185D] hover:text-white transition-colors">Gallery</a>
+          </nav>
+          <a href="#product" class="bg-[#BE185D] text-white text-sm px-8 py-3 rounded-full font-bold uppercase tracking-widest hover:bg-[#9D174D] transition-colors shadow-lg">
+            Shop Now
+          </a>
+        </div>
+    </header>
+
+    <!-- Animation Headings -->
+    <div class="absolute top-20 left-0 w-full flex flex-col items-start justify-start px-2 lg:pl-32 lg:pr-40 z-40 pointer-events-none text-left">
+        <h1 style='font-size:56px;line-height:1.1;font-family:"Playfair Display",serif;font-weight:700; color: #BE185D; text-shadow: 0 4px 10px rgba(0,0,0,0.6);'>
+          Rose and Milk
+        </h1>
+        <h2 class="mt-4" style='font-size:28px;line-height:1.2;font-family:"Playfair Display",serif;font-weight:600; color: #BE185D; text-shadow: 0 4px 10px rgba(0,0,0,0.6);'>
+          The tast of Pakistan
+        </h2>
+    </div>
+
+    <canvas id="animation-canvas"></canvas>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       SECTION 2 — Full code.html website content
+       Appears BELOW the animation, NEVER overlaying it.
+       Header (nav) and Hero removed as requested.
+       ══════════════════════════════════════════════════════════ -->
+  <div id="site-content">
+
+    <!-- ── 2a. Product Story ──────────────────────────────────── -->
+    <section class="reveal px-6 lg:px-40 py-32 bg-surface-container-low" id="story">
+      <div class="max-w-[1000px] mx-auto text-center flex flex-col items-center gap-10">
+
+        <h2 class="text-[#BE185D]"
+            style='font-size:50px;line-height:1.2;font-family:"Playfair Display",serif;font-weight:700;'>
+          The Ritual of Rose
+        </h2>
+
+        <div class="w-32 h-px bg-primary/20"></div>
+
+        <p class="text-lg text-on-surface-variant leading-relaxed" style="text-wrap:balance;">
+          Born from a desire to revive a timeless classic, Rose &amp; Ritual brings back the authentic
+          flavor of pure rose milk. We source our milk from local farms and infuse it with the essence
+          of hand-picked Damask roses, ensuring every sip is a celebration of nature's finest ingredients.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- ── 2b. Ingredients ────────────────────────────────────── -->
+    <section class="reveal px-6 lg:px-40 py-32" id="ingredients">
+      <div class="max-w-[1200px] mx-auto flex flex-col gap-20">
+
+        <div class="flex flex-col gap-6 max-w-3xl">
+          <h2 class="text-[#BE185D]"
+              style='font-size:50px;line-height:1.2;font-family:"Playfair Display",serif;font-weight:700;'>
+            Pure Ingredients
+          </h2>
+          <p class="text-lg text-on-surface-variant">
+            Only the finest natural elements are selected for our signature blend,
+            sourced directly from organic estates.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+
+          <!-- Card 1 -->
+          <div class="glass-card flex flex-col gap-8 p-10 rounded-2xl
+                      hover:bg-surface-container-high transition-all duration-500
+                      border border-primary/10">
+            <div class="text-primary bg-primary/10 w-16 h-16 flex items-center justify-center rounded-xl">
+              <span class="material-symbols-outlined" style="font-size:2rem;">water_drop</span>
+            </div>
+            <div class="flex flex-col gap-4">
+              <h3 class="text-[#BE185D] font-semibold text-2xl" style='font-family:"Space Grotesk",sans-serif;'>Farm-Fresh Milk</h3>
+              <p class="text-on-surface-variant">Rich, creamy milk sourced daily from local organic dairies for superior nutrition and taste.</p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="glass-card flex flex-col gap-8 p-10 rounded-2xl
+                      hover:bg-surface-container-high transition-all duration-500
+                      border border-primary/10">
+            <div class="text-primary bg-primary/10 w-16 h-16 flex items-center justify-center rounded-xl">
+              <span class="material-symbols-outlined" style="font-size:2rem;">local_florist</span>
+            </div>
+            <div class="flex flex-col gap-4">
+              <h3 class="text-[#BE185D] font-semibold text-2xl" style='font-family:"Space Grotesk",sans-serif;'>Damask Rose</h3>
+              <p class="text-on-surface-variant">The heart of our flavor, extracted from fragrant petals to create a delicate and floral profile.</p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="glass-card flex flex-col gap-8 p-10 rounded-2xl
+                      hover:bg-surface-container-high transition-all duration-500
+                      border border-primary/10">
+            <div class="text-primary bg-primary/10 w-16 h-16 flex items-center justify-center rounded-xl">
+              <span class="material-symbols-outlined" style="font-size:2rem;">eco</span>
+            </div>
+            <div class="flex flex-col gap-4">
+              <h3 class="text-[#BE185D] font-semibold text-2xl" style='font-family:"Space Grotesk",sans-serif;'>Natural Sugar</h3>
+              <p class="text-on-surface-variant">Unrefined sweetness that perfectly balances the floral notes without overpowering the palate.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Gallery ────────────────────────────────────────── -->
+    <section class="reveal px-6 lg:px-40 py-32 bg-surface-container-high/30" id="gallery">
+      <div class="max-w-[1200px] mx-auto">
+
+        <div class="mb-16">
+          <h2 class="text-[#BE185D]"
+              style='font-size:50px;line-height:1.2;font-family:"Playfair Display",serif;font-weight:700;'>
+            Artisan Gallery
+          </h2>
+          <p class="text-lg text-on-surface-variant mt-4">
+            A visual journey through our refreshing world of rose-infused delights.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- Image 1 -->
+          <div class="h-[350px] overflow-hidden rounded-2xl group relative cursor-pointer shadow-lg shadow-primary/5">
+            <div class="w-full h-full bg-center bg-cover transition-transform duration-1000 group-hover:scale-105"
+                 style='background-image:url("images/wa_1.jpeg");'>
+            </div>
+            <div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity
+                        flex items-center justify-center">
+              <span class="text-primary bg-white px-8 py-4 rounded-full font-semibold text-xs uppercase tracking-[0.2em] shadow-xl">
+                Premium Collection
+              </span>
+            </div>
+          </div>
+
+          <!-- Image 2 -->
+          <div class="h-[350px] overflow-hidden rounded-2xl group relative cursor-pointer shadow-lg shadow-primary/5">
+            <div class="w-full h-full bg-center bg-cover transition-transform duration-1000 group-hover:scale-105"
+                 style='background-image:url("images/wa_2.jpeg");'>
+            </div>
+            <div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity
+                        flex items-center justify-center">
+              <span class="text-primary bg-white px-8 py-4 rounded-full font-semibold text-xs uppercase tracking-[0.2em] shadow-xl">
+                Sip of Joy
+              </span>
+            </div>
+          </div>
+
+          <!-- Image 3 -->
+          <div class="h-[350px] overflow-hidden rounded-2xl group relative cursor-pointer shadow-lg shadow-primary/5">
+            <div class="w-full h-full bg-center bg-cover transition-transform duration-1000 group-hover:scale-105"
+                 style='background-image:url("images/wa_3.jpeg");'>
+            </div>
+            <div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity
+                        flex items-center justify-center">
+              <span class="text-primary bg-white px-8 py-4 rounded-full font-semibold text-xs uppercase tracking-[0.2em] shadow-xl">
+                Fun Times
+              </span>
+            </div>
+          </div>
+
+          <!-- Image 4 -->
+          <div class="h-[350px] overflow-hidden rounded-2xl group relative cursor-pointer shadow-lg shadow-primary/5">
+            <div class="w-full h-full bg-center bg-cover transition-transform duration-1000 group-hover:scale-105"
+                 style='background-image:url("images/wa_4.jpeg");'>
+            </div>
+            <div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity
+                        flex items-center justify-center">
+              <span class="text-primary bg-white px-8 py-4 rounded-full font-semibold text-xs uppercase tracking-[0.2em] shadow-xl">
+                Family Ritual
+              </span>
+            </div>
+          </div>
+
+          <!-- Image 5 -->
+          <div class="h-[350px] overflow-hidden rounded-2xl group relative cursor-pointer shadow-lg shadow-primary/5">
+            <div class="w-full h-full bg-center bg-cover transition-transform duration-1000 group-hover:scale-105"
+                 style='background-image:url("images/wa_5.jpeg");'>
+            </div>
+            <div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity
+                        flex items-center justify-center">
+              <span class="text-primary bg-white px-8 py-4 rounded-full font-semibold text-xs uppercase tracking-[0.2em] shadow-xl">
+                Delightful Taste
+              </span>
+            </div>
+          </div>
+
+          <!-- Image 6 -->
+          <div class="h-[350px] overflow-hidden rounded-2xl group relative cursor-pointer shadow-lg shadow-primary/5">
+            <div class="w-full h-full bg-center bg-cover transition-transform duration-1000 group-hover:scale-105"
+                 style='background-image:url("images/wa_6.jpeg");'>
+            </div>
+            <div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity
+                        flex items-center justify-center">
+              <span class="text-primary bg-white px-8 py-4 rounded-full font-semibold text-xs uppercase tracking-[0.2em] shadow-xl">
+                Pure Refreshment
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 2d. Product feature (from code.html hero, minus nav) ── -->
+    <section class="reveal px-6 lg:px-40 py-24 bg-surface-container-low" id="product">
+      <div class="max-w-[1200px] mx-auto">
+        <div class="flex flex-col gap-12 lg:flex-row items-center">
+
+          <!-- Product photo -->
+          <div class="w-full lg:w-1/2 relative">
+            <div class="parallax-bg absolute -top-10 -left-10 w-64 h-64 bg-primary/10 rounded-full blur-3xl -z-10" data-speed="0.04"></div>
+            <div class="aspect-[4/5] w-full bg-center bg-contain bg-no-repeat rounded-xl relative group"
+                 style='background-image:url("https://lh3.googleusercontent.com/aida-public/AB6AXuDWdBah0DpqGTU6IIjf31HIJces3Za0jhc_HQ1jeoPUU0iuc-C5-2vhkCRSia0ffz5gp8QSnORtDHt5_8K4iOlpT7hWdzbygRrLrKav8YzZ8UnWUaHyCIkCqewpoSZzrPe0JVucnUY87m8PO7vfBeglIQ-iHWiCwy2sQd3oHoyNT6Hrdj9SFYGrgQBB7iOyo6pnBkNOuINWxAO8OYasEf7Cy4ffMF1z1mGfg9P6j64e5g2zz6xd4HuQquvUiCeGWyT5-8sDLA8RdJju");'>
+              <div class="absolute inset-0 bg-primary/5 group-hover:bg-transparent transition-colors duration-500 rounded-xl"></div>
+            </div>
+          </div>
+
+          <!-- Copy -->
+          <div class="flex flex-col gap-10 lg:w-1/2 lg:pl-12">
+            <div class="flex flex-col gap-6">
+              <span class="text-xs font-semibold text-primary uppercase tracking-[0.25em]">Exclusively Crafted</span>
+              <h2 class="text-[#BE185D]"
+                  style='font-size:50px;line-height:1.2;font-family:"Playfair Display",serif;font-weight:700;'>
+                Nutritious &amp; Tasty –<br>Rose Milk
+              </h2>
+              <p class="text-lg text-on-surface-variant max-w-xl">
+                Made with real milk, natural rose flavor. No artificial colors.
+                A nostalgic taste elevated for the modern palate.
+              </p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-6 items-center lg:items-start">
+              <button class="btn-hover-effect flex min-w-[220px] cursor-pointer items-center justify-center
+                             rounded-full h-16 px-10 bg-primary text-white text-sm font-semibold
+                             uppercase tracking-widest shadow-lg shadow-primary/20">
+                Shop Now
+              </button>
+              <button class="flex min-w-[220px] cursor-pointer items-center justify-center
+                             rounded-full h-16 px-10 border-2 border-primary/20 text-on-surface
+                             text-sm font-semibold uppercase tracking-widest
+                             hover:bg-surface-container-high transition-colors">
+                Discover More
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 2e. Newsletter CTA ─────────────────────────────────── -->
+    <section class="reveal px-6 lg:px-40 py-32 text-center bg-surface" id="newsletter">
+      <div class="max-w-[1000px] mx-auto bg-surface-container-low p-16 lg:p-24 rounded-[3rem]
+                  flex flex-col gap-12 items-center border border-primary/10 shadow-xl shadow-primary/5">
+
+        <div class="flex flex-col gap-6 items-center">
+          <h2 class="text-primary"
+              style='font-size:50px;line-height:1.2;font-family:"Playfair Display",serif;font-weight:700;'>
+            Join the Inner Circle
+          </h2>
+          <p class="text-lg text-on-surface-variant max-w-xl">
+            Be the first to experience our seasonal limited releases and exclusive subscription benefits.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row w-full max-w-lg gap-6">
+          <input class="flex-1 bg-white rounded-full px-8 border border-primary/10
+                        focus:ring-2 focus:ring-primary/40 h-16 text-lg text-on-surface"
+                 placeholder="Email Address" type="email" />
+          <button class="btn-hover-effect h-16 px-12 bg-primary text-white rounded-full
+                         font-semibold text-sm uppercase tracking-widest shadow-lg shadow-primary/20">
+            Subscribe
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="px-6 lg:px-40 py-20 border-t border-primary/10 bg-surface-container-low">
+      <div class="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
+
+        <div class="flex items-center gap-3 text-primary">
+          <svg class="size-8" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4H17.3334V17.3334H30.6666V30.6666H44V44H4V4Z" fill="currentColor"/>
+          </svg>
+          <span class="text-2xl font-bold" style='font-family:"Space Grotesk",sans-serif;'>Rose &amp; Ritual</span>
+        </div>
+
+        <p class="text-xs text-on-surface-variant font-semibold uppercase tracking-widest">
+          © 2024 Rose &amp; Ritual. All Rights Reserved.
+        </p>
+
+        <div class="flex gap-10">
+          <a href="#" class="text-on-surface-variant hover:text-primary transition-colors text-xs font-semibold uppercase tracking-widest">Privacy</a>
+          <a href="#" class="text-on-surface-variant hover:text-primary transition-colors text-xs font-semibold uppercase tracking-widest">Terms</a>
+        </div>
+
+      </div>
+    </footer>
+
+  </div><!-- /#site-content -->
+
+  <!-- Reveal-on-scroll for Section 2 content -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+      /* IntersectionObserver for .reveal elements */
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('active');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+      document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+      /* Subtle mouse parallax on product section */
+      window.addEventListener('mousemove', function (e) {
+        document.querySelectorAll('.parallax-bg').forEach(function (el) {
+          var speed = parseFloat(el.dataset.speed) || 0.04;
+          var x = (window.innerWidth  / 2 - e.clientX) * speed;
+          var y = (window.innerHeight / 2 - e.clientY) * speed;
+          el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+        });
+      });
+
+    });
+  </script>
+
+</body>
+</html>
